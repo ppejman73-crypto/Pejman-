@@ -192,6 +192,14 @@ td,th{border-bottom-color:var(--glb)}
 <label>Nickel (% of alloy part)<input id="k-ni" type="number" inputmode="decimal" value="0" step="any"></label>
 </div>
 <dl class="out" id="k-out"></dl>
+<h2>All gold colors</h2>
+<p class="hint">Enter the final weight and the gold purity. You get the percent and grams of every metal in every gold color.</p>
+<div class="grid">
+<label>Final weight wanted (g)<input id="ac-w" type="number" inputmode="decimal" value="10" step="any"></label>
+<label>Purity entered as<select id="ac-u"><option value="k" selected>Karat (k)</option><option value="f">Fineness (‰, e.g. 750)</option></select></label>
+<label>Gold purity<input id="ac-p" type="number" inputmode="decimal" value="18" step="any"></label>
+</div>
+<div id="ac-out"></div>
 </section>
 
 <section id="solder" data-name="Solder" hidden>
@@ -517,7 +525,7 @@ Object.keys(CR).forEach(function(c){var r=CR[c],rows=[],white=(r.Pd||0)+(r.Ni||0
 if(white&&T>.8)rows.push('<div><dt>'+t('Check')+'</dt><dd>'+t('White needs 18k or lower purity')+'</dd></div>');
 H+='<h2>'+t(c)+'</h2><dl class="out">'+rows.join('')+'</dl>'});
 $('ac-out').innerHTML=H}
-function all(){[units,purity,raisePur,lowerPur,alloy,melt,tube,colr,solder,chain,price,ring,stones,wire,band,roll
+function all(){[units,purity,raisePur,lowerPur,alloy,melt,tube,colr,all colors,solder,chain,price,ring,stones,wire,band,roll
 ].forEach(function(fn){try{fn()}catch(e){}})}
 var secs=[].slice.call(document.querySelectorAll('section')),tabs=$('tabs');
 function show(id){secs.forEach(function(s){s.hidden=s.id!==id});[].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)})}
