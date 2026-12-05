@@ -14,7 +14,7 @@ if(white&&T>.8)rows.push('<div><dt>'+t('Check')+'</dt><dd>'+t('White needs 18k o
 H+='<h2>'+t(c)+'</h2><dl class="out">'+rows.join('')+'</dl>'});
 $('ac-out').innerHTML=H}
 
-$('color').insertAdjacentHTML('beforeend',`<h2>All gold colors</h2>
+if(!$('ac-w'))$('color').insertAdjacentHTML('beforeend',`<h2>All gold colors</h2>
 <p class="hint">Enter the final weight and the gold purity. You get the percent and grams of every metal in every gold color.</p>
 <div class="grid">
 <label>Final weight wanted (g)<input id="ac-w" type="number" inputmode="decimal" value="10" step="any"></label>
